@@ -605,6 +605,58 @@ const COOKING_VARIANTS = {
  "White Potato": { emoji:"🥔", u:"g",
  raw: {k:0.77, p:0.020, c:0.17, f:0.001},
  cooked: {k:0.87, p:0.018, c:0.20, f:0.001} },
+ // Vegetables: USDA SR28. Cooked = boiled/drained, no oil or salt (pumpkin = baked butternut).
+ "Cabbage": { emoji:"🥬", u:"g",
+ raw: {k:0.25, p:0.0128, c:0.058, f:0.001},
+ cooked: {k:0.23, p:0.0127, c:0.0551, f:0.0006} },
+ "Carrots": { emoji:"🥕", u:"g",
+ raw: {k:0.41, p:0.0093, c:0.0958, f:0.0024},
+ cooked: {k:0.35, p:0.0076, c:0.0822, f:0.0018} },
+ "Cauliflower": { emoji:"🥦", u:"g",
+ raw: {k:0.25, p:0.0192, c:0.0497, f:0.0028},
+ cooked: {k:0.23, p:0.0184, c:0.0411, f:0.0045} },
+ "Cauliflower Rice": { emoji:"🥦", u:"g",
+ raw: {k:0.25, p:0.0192, c:0.0497, f:0.0028},
+ cooked: {k:0.23, p:0.0184, c:0.0411, f:0.0045} },
+ "Celery": { emoji:"🥬", u:"g",
+ raw: {k:0.16, p:0.0069, c:0.0297, f:0.0017},
+ cooked: {k:0.18, p:0.0083, c:0.04, f:0.0016} },
+ "Cherry Tomatoes": { emoji:"🍅", u:"g",
+ raw: {k:0.18, p:0.0088, c:0.0389, f:0.002},
+ cooked: {k:0.18, p:0.0095, c:0.0401, f:0.0011} },
+ "Corn": { emoji:"🌽", u:"g",
+ raw: {k:0.86, p:0.0327, c:0.187, f:0.0135},
+ cooked: {k:0.96, p:0.0341, c:0.2098, f:0.015} },
+ "Cucumber": { emoji:"🥒", u:"g", aliases:["Baby Cucumbers"],
+ raw: {k:0.15, p:0.0065, c:0.0363, f:0.0011},
+ cooked: {k:0.15, p:0.0065, c:0.0363, f:0.0011} },
+ "Edamame Beans": { emoji:"🫛", u:"g",
+ raw: {k:1.09, p:0.1122, c:0.0761, f:0.0473},
+ cooked: {k:1.21, p:0.1191, c:0.0891, f:0.052} },
+ "Lettuce": { emoji:"🥬", u:"g",
+ raw: {k:0.14, p:0.009, c:0.0297, f:0.0014},
+ cooked: {k:0.14, p:0.009, c:0.0297, f:0.0014} },
+ "Mixed Veg": { emoji:"🥗", u:"g", aliases:["Mixed Veg (frozen)"],
+ raw: {k:0.4, p:0.02, c:0.07, f:0.005},
+ cooked: {k:0.4, p:0.02, c:0.07, f:0.005} },
+ "Onion": { emoji:"🧅", u:"g",
+ raw: {k:0.4, p:0.011, c:0.0934, f:0.001},
+ cooked: {k:0.44, p:0.0136, c:0.1015, f:0.0019} },
+ "Pumpkin": { emoji:"🎃", u:"g", aliases:["Butternut Pumpkin"],
+ raw: {k:0.45, p:0.01, c:0.1169, f:0.001},
+ cooked: {k:0.4, p:0.009, c:0.1049, f:0.0009} },
+ "Stir-Fry Veg Blend": { emoji:"🥗", u:"g",
+ raw: {k:0.4, p:0.02, c:0.07, f:0.005},
+ cooked: {k:0.4, p:0.02, c:0.07, f:0.005} },
+ "Tomatoes": { emoji:"🍅", u:"g",
+ raw: {k:0.18, p:0.0088, c:0.0389, f:0.002},
+ cooked: {k:0.18, p:0.0095, c:0.0401, f:0.0011} },
+ "Turnip": { emoji:"🥗", u:"g",
+ raw: {k:0.28, p:0.009, c:0.0643, f:0.001},
+ cooked: {k:0.22, p:0.0071, c:0.0506, f:0.0008} },
+ "Zucchini": { emoji:"🥒", u:"g",
+ raw: {k:0.17, p:0.0121, c:0.0311, f:0.0032},
+ cooked: {k:0.15, p:0.0114, c:0.0269, f:0.0036} },
 };
 
 // Standalone known ingredients — available in the ingredient picker
@@ -636,11 +688,6 @@ const KNOWN_INGREDIENTS = [
  {n:"Raspberries", emoji:"🍓", u:"g", k:0.53, p:0.010, c:0.120, f:0},
  {n:"Blackberries", emoji:"🫐", u:"g", k:0.43, p:0.014, c:0.100, f:0.005},
  {n:"Cherries", emoji:"🍒", u:"g", k:0.63, p:0.010, c:0.150, f:0},
-
- // Vegetables
- {n:"Lettuce", emoji:"🥬", u:"g", k:0.14, p:0.013, c:0.020, f:0.002},
- {n:"Tomatoes", emoji:"🍅", u:"g", k:0.18, p:0.009, c:0.039, f:0.002},
- {n:"Zucchini", emoji:"🥒", u:"g", k:0.17, p:0.012, c:0.031, f:0.003},
 
  // Carbs & grains
  {n:"Rice Bubbles", emoji:"🥣", u:"g", k:3.80, p:0.070, c:0.860, f:0.010},
@@ -3483,8 +3530,9 @@ function renderAddTotal() {
 function buildKnownIngs() {
  const items = [];
  // Cooking variants first
- Object.entries(COOKING_VARIANTS).forEach(function(e) { items.push({ n:e[0], emoji:e[1].emoji, isVariant:true }); });
- const varBases = new Set(Object.keys(COOKING_VARIANTS));
+ Object.entries(COOKING_VARIANTS).forEach(function(e) { items.push({ n:e[0], emoji:e[1].emoji, aliases:e[1].aliases, isVariant:true }); });
+ // aliases = names meals already use for the same food, so the picker doesn't list it twice
+ const varBases = new Set(Object.entries(COOKING_VARIANTS).flatMap(([n, v]) => [n].concat(v.aliases || [])));
  const seen = new Set(Object.keys(COOKING_VARIANTS));
  // KNOWN_INGREDIENTS next
  (KNOWN_INGREDIENTS || []).forEach(ing => {
@@ -3529,7 +3577,7 @@ window._pickFiltered = [];
 function renderPickList() {
  const q = (document.getElementById('pick-search').value||'').toLowerCase();
  const all = buildKnownIngs();
- window._pickFiltered = q ? all.filter(i => i.n.toLowerCase().includes(q)) : all;
+ window._pickFiltered = q ? all.filter(i => [i.n].concat(i.aliases || []).some(n => n.toLowerCase().includes(q))) : all;
  document.getElementById('pick-amt-row').classList.add('hidden');
  document.getElementById('cook-toggle').classList.add('hidden');
  pickSel = null; pickBase = null;
