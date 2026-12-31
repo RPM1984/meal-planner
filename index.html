@@ -609,6 +609,10 @@ const COOKING_VARIANTS = {
  "White Potato": { emoji:"🥔", u:"g",
  raw: {k:0.77, p:0.020, c:0.17, f:0.001},
  cooked: {k:0.87, p:0.018, c:0.20, f:0.001} },
+ // Low carb potato: raw = previous entry's values; cooked = raw scaled by the White Potato raw/cooked ratios above (estimate)
+ "White Potato (Low Carb)": { emoji:"🥔", u:"g",
+ raw: {k:0.546, p:0.019, c:0.095, f:0.010},
+ cooked: {k:0.617, p:0.0171, c:0.112, f:0.010} },
  // Vegetables: USDA SR28. Cooked = boiled/drained, no oil or salt (pumpkin = baked butternut).
  "Cabbage": { emoji:"🥬", u:"g",
  raw: {k:0.25, p:0.0128, c:0.058, f:0.001},
@@ -684,6 +688,9 @@ const KNOWN_INGREDIENTS = [
  {n:"Perinaise", emoji:"🫙", u:"srv", k:50, p:0.500, c:1.000, f:5.000},
  {n:"Salsa", emoji:"🫙", u:"g", k:0.40, p:0.010, c:0.080, f:0},
  {n:"Kimchi", emoji:"🥬", u:"g", k:0.19, p:0.014, c:0.024, f:0.005},
+ {n:"Pickles (Dill)", emoji:"🥒", u:"g", k:0.12, p:0.005, c:0.024, f:0.003},
+ {n:"Mustard", emoji:"🫙", u:"g", k:0.60, p:0.037, c:0.058, f:0.033},
+ {n:"Natvia Sweetener", emoji:"🫙", u:"g", k:0.24, p:0, c:0, f:0},
  {n:"Cinnamon", emoji:"🫙", u:"g", k:2.47, p:0.040, c:0.810, f:0.012},
 
  // Fruit & berries
@@ -697,7 +704,6 @@ const KNOWN_INGREDIENTS = [
  {n:"Rice Bubbles", emoji:"🥣", u:"g", k:3.80, p:0.070, c:0.860, f:0.010},
  {n:"Sourdough", emoji:"🍞", u:"slice", k:160, p:6.000, c:31.00, f:1.000},
  {n:"Red Lentils", emoji:"🫘", u:"g", k:3.53, p:0.260, c:0.600, f:0.010},
- {n:"White Potato (Low Carb)", emoji:"🥔", u:"g", k:0.546, p:0.019, c:0.095, f:0.010},
  {n:"Quinoa (cooked)", emoji:"🍚", u:"g", k:1.20, p:0.044, c:0.213, f:0.019},
 
  // Treats & dessert
